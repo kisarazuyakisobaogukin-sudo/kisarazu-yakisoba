@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>木更津焼きそばおみくじ</title>
+    <style>
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', sans-serif;
+            /* 背景画像の設定 */
+            background-image: url('https://storage.e.jimdo.com/cdn-cgi/image/quality=85,fit=scale-down,format=auto,trim=212;267;10;954,width=800,height=800/image/521521456/f21de77d-4acf-481a-be14-829a23778f79.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9); /* 白の透過背景 */
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            border: 4px solid #ff9800;
+        }
+        h1 {
+            color: #d32f2f;
+            font-size: 1.6rem;
+            margin-top: 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+        #result-area {
+            margin: 20px 0;
+            padding: 20px;
+            border: 2px dashed #ff9800;
+            border-radius: 15px;
+            min-height: 140px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: rgba(255, 248, 225, 0.7);
+        }
+        .fortune {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #d32f2f;
+            margin-bottom: 10px;
+        }
+        .menu-label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #ef6c00;
+        }
+        .menu-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+        button {
+            background-color: #ef6c00;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 0 #b55200;
+            transition: all 0.1s;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        button:hover {
+            background-color: #ff9800;
+        }
+        button:active {
+            box-shadow: none;
+            transform: translateY(4px);
+        }
+        .footer-link {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid #ddd;
+        }
+        .footer-link a {
+            color: #d32f2f;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        .footer-link a:hover {
+            text-decoration: underline;
+        }
+
+        /* アニメーション */
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        .animate {
+            animation: bounce 0.4s ease;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1> 木更津焼きそば<br>おみくじ-2026-</h1>
+    <p>今日の運勢とラッキーメニュー！</p>
+    
+    <div id="result-area">
+        <p>ボタンを押して占ってね！</p>
+    </div>
+
+    <button onclick="getOmikuji()">おみくじを引く！</button>
+
+    <div class="footer-link">
+        <a href="https://kisarazu-yakisoba.jimdosite.com/" target="_blank">
+            ▶ 木更津焼きそば公式サイトはこちら
+        </a>
+    </div>
+</div>
+
+<script>
+    function getOmikuji() {
+        const fortunes = ["超大吉", "大吉", "中吉", "小吉", "吉", "末吉"];
+        const menus = [
+            "インディアンソース焼きそば",
+            "塩だれ焼きそば",
+            "アサリの塩だれ焼きそば",
+            "インディアンオムそば",
+            "コーンクリーム焼きそば",
+            "もんじゃ焼きそば",
+            "豚もやしの塩だれ焼きそば"
+        ];
+
+        const fortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+        const menu = menus[Math.floor(Math.random() * menus.length)];
+
+        const resultArea = document.getElementById('result-area');
+        
+        // アニメーション適用
+        resultArea.classList.remove('animate');
+        void resultArea.offsetWidth; // リフロー
+        resultArea.classList.add('animate');
+
+        resultArea.innerHTML = `
+            <div class="fortune">${fortune}</div>
+            <div class="menu-label"> おすすめメニュー </div>
+            <div class="menu-name">${menu}</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
